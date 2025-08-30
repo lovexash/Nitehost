@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Nitehost – Fortnite Server Status (Simulated)</title>
+  <meta name="description" content="Nitehost: stylish, fake Fortnite server status dashboard for demos and streams."/>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Nitehost logo"/>
+        <div>
+          <h1>Nitehost Status</h1>
+          <div class="chips">
+            <span class="chip">Fortnite</span>
+            <span class="chip">Demo Only</span>
+            <span class="chip">2025-08-30</span>
+          </div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="button" id="adminBtn" aria-pressed="false">Admin Mode</button>
+        <button class="button" id="refreshBtn">Simulate Update</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card span-8" id="overall">
+        <h3><span class="status-dot dot-good" id="overallDot"></span><span id="overallText">All Systems Operational</span></h3>
+        <div class="kpi">
+          <div class="item"><strong>Uptime (last 24h)</strong><div id="uptime24">100%</div></div>
+          <div class="item"><strong>Global Latency</strong><div id="latencyGlobal">36 ms</div></div>
+          <div class="item"><strong>Incidents (7d)</strong><div id="incidentsCount">0</div></div>
+          <div class="item"><strong>Players Online (sim)</strong><div id="players">1,204,512</div></div>
+        </div>
+      </section>
+
+      <section class="card span-4">
+        <h3>Regions</h3>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-Central</span><div class="meta">Frankfurt</div></div><div class="meta"><span class="lat">28 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-West</span><div class="meta">Paris</div></div><div class="meta"><span class="lat">31 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-East</span><div class="meta">Virginia</div></div><div class="meta"><span class="lat">88 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-West</span><div class="meta">Oregon</div></div><div class="meta"><span class="lat">132 ms</span></div></div>
+      </section>
+
+      <section class="card span-8">
+        <h3>Core Services</h3>
+        <div id="services"></div>
+      </section>
+
+      <section class="card span-4">
+        <h3>Announcements</h3>
+        <div id="announcements">
+          <div class="incident" id="noIncidents"><strong>No incidents reported.</strong><div class="small">Enjoy the game!</div></div>
+        </div>
+      </section>
+
+      <section class="card span-12">
+        <h3>Servers Directory (Static HTML entries)</h3>
+        <p class="small">A large set of individual server nodes/places. These are static HTML placeholders you can edit directly.</p>
+        <div id="serversDirectory" style="max-height:480px; overflow:auto; padding-right:8px;">
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-Central Node 1</span><div class="meta">Frankfurt — eu-central-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-Central Node 2</span><div class="meta">Frankfurt — eu-central-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-Central Node 3</span><div class="meta">Frankfurt — eu-central-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-West Node 1</span><div class="meta">Paris — eu-west-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-West Node 2</span><div class="meta">Paris — eu-west-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-West Node 3</span><div class="meta">Paris — eu-west-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-North Node 1</span><div class="meta">Stockholm — eu-north-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-North Node 2</span><div class="meta">Stockholm — eu-north-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-North Node 3</span><div class="meta">Stockholm — eu-north-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-South Node 1</span><div class="meta">Madrid — eu-south-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-South Node 2</span><div class="meta">Madrid — eu-south-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">EU-South Node 3</span><div class="meta">Madrid — eu-south-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-East Node 1</span><div class="meta">Virginia — na-east-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-East Node 2</span><div class="meta">Virginia — na-east-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-East Node 3</span><div class="meta">Virginia — na-east-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-Central Node 1</span><div class="meta">Iowa — na-central-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-Central Node 2</span><div class="meta">Iowa — na-central-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-Central Node 3</span><div class="meta">Iowa — na-central-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-West Node 1</span><div class="meta">Oregon — na-west-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-West Node 2</span><div class="meta">Oregon — na-west-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">NA-West Node 3</span><div class="meta">Oregon — na-west-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">SA-East Node 1</span><div class="meta">São Paulo — sa-east-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">SA-East Node 2</span><div class="meta">São Paulo — sa-east-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">SA-East Node 3</span><div class="meta">São Paulo — sa-east-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AP-Southeast Node 1</span><div class="meta">Singapore — ap-southeast-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AP-Southeast Node 2</span><div class="meta">Singapore — ap-southeast-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AP-Southeast Node 3</span><div class="meta">Singapore — ap-southeast-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AP-East Node 1</span><div class="meta">Tokyo — ap-east-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AP-East Node 2</span><div class="meta">Tokyo — ap-east-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AP-East Node 3</span><div class="meta">Tokyo — ap-east-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AP-South Node 1</span><div class="meta">Mumbai — ap-south-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AP-South Node 2</span><div class="meta">Mumbai — ap-south-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AP-South Node 3</span><div class="meta">Mumbai — ap-south-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">ME-Central Node 1</span><div class="meta">Dubai — me-central-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">ME-Central Node 2</span><div class="meta">Dubai — me-central-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">ME-Central Node 3</span><div class="meta">Dubai — me-central-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AF-South Node 1</span><div class="meta">Cape Town — af-south-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AF-South Node 2</span><div class="meta">Cape Town — af-south-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">AF-South Node 3</span><div class="meta">Cape Town — af-south-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">OC-Australia Node 1</span><div class="meta">Sydney — oc-australia-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">OC-Australia Node 2</span><div class="meta">Sydney — oc-australia-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">OC-Australia Node 3</span><div class="meta">Sydney — oc-australia-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">RU-Moscow Node 1</span><div class="meta">Moscow — ru-moscow-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">RU-Moscow Node 2</span><div class="meta">Moscow — ru-moscow-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">RU-Moscow Node 3</span><div class="meta">Moscow — ru-moscow-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">CN-Beijing Node 1</span><div class="meta">Beijing — cn-beijing-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">CN-Beijing Node 2</span><div class="meta">Beijing — cn-beijing-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">CN-Beijing Node 3</span><div class="meta">Beijing — cn-beijing-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">KR-Seoul Node 1</span><div class="meta">Seoul — kr-seoul-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">KR-Seoul Node 2</span><div class="meta">Seoul — kr-seoul-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">KR-Seoul Node 3</span><div class="meta">Seoul — kr-seoul-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">BR-South Node 1</span><div class="meta">Rio de Janeiro — br-south-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">BR-South Node 2</span><div class="meta">Rio de Janeiro — br-south-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">BR-South Node 3</span><div class="meta">Rio de Janeiro — br-south-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">US-Gov Node 1</span><div class="meta">Ashburn — us-gov-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">US-Gov Node 2</span><div class="meta">Ashburn — us-gov-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">US-Gov Node 3</span><div class="meta">Ashburn — us-gov-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">Test-Lab Node 1</span><div class="meta">Internal — test-lab-node-1</div></div><div class="meta"><span class="lat">25 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">Test-Lab Node 2</span><div class="meta">Internal — test-lab-node-2</div></div><div class="meta"><span class="lat">30 ms</span></div></div>
+        <div class="service"><div><span class="status-dot dot-good"></span><span class="name">Test-Lab Node 3</span><div class="meta">Internal — test-lab-node-3</div></div><div class="meta"><span class="lat">35 ms</span></div></div>
+        </div>
+      </section>
+
+      <section class="card span-12" id="adminPanel" style="display:none">
+        <h3>Admin Controls (Simulated)</h3>
+        <p class="small">Tip: This is fake. Tweak statuses to create realistic-looking downtime for demos or streams.</p>
+        <div class="grid">
+          <div class="card span-8">
+            <fieldset>
+              <legend>Toggle Service Status</legend>
+              <label for="serviceSelect">Service</label>
+              <select id="serviceSelect"></select>
+              <label for="newStatus">Status</label>
+              <select id="newStatus">
+                <option value="operational">Operational</option>
+                <option value="degraded">Degraded Performance</option>
+                <option value="partial">Partial Outage</option>
+                <option value="major">Major Outage</option>
+                <option value="maintenance">Under Maintenance</option>
+              </select>
+              <button class="button" id="applyStatus">Apply</button>
+            </fieldset>
+            <hr/>
+            <fieldset>
+              <legend>Post Incident</legend>
+              <label for="incidentTitle">Title</label>
+              <input class="input" id="incidentTitle" placeholder="Matchmaking outage in EU-Central">
+              <label for="incidentImpact">Impact</label>
+              <select id="incidentImpact">
+                <option value="minor">Minor</option>
+                <option value="major">Major</option>
+                <option value="critical">Critical</option>
+              </select>
+              <label for="incidentBody">Details</label>
+              <textarea class="input" id="incidentBody" rows="4" placeholder="Engineers are investigating..."></textarea>
+              <div style="display:flex; gap:12px; align-items:center; margin-top:8px">
+                <button class="button" id="postIncident">Add to Feed</button>
+                <label class="small" for="webhook">Optional Discord webhook</label>
+                <input class="input" id="webhook" placeholder="https://discord.com/api/webhooks/...">
+                <button class="button" id="sendWebhook">Send</button>
+              </div>
+              <p class="small">Webhook sends a compact JSON with title, impact and body.</p>
+            </fieldset>
+          </div>
+          <div class="card span-4">
+            <fieldset>
+              <legend>Global Simulation</legend>
+              <button class="button" id="simulateSpike">Simulate Latency Spike</button>
+              <button class="button" id="clearIncidents">Clear Incidents</button>
+              <div class="small" id="simNote"></div>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div>Nitehost © 2025 • This dashboard is a fictional demo not affiliated with Epic Games. </div>
+      <div class="small">Made for show-casing / fun. You can host it on Vercel, GitHub Pages, or any static host.</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+
+/* Nitehost – fake Fortnite server status (vanilla CSS) */
+:root{
+  --bg:#0b0f17;
+  --card:#121826;
+  --muted:#9fb3c8;
+  --text:#e6eef8;
+  --good:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+  --accent1:#8A2BE2;
+  --accent2:#00E5FF;
+  --accent3:#7CFC00;
+  --ring: 0 0 0 2px rgba(0,229,255,.25), 0 0 24px rgba(124,252,0,.12);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font:16px/1.5 system-ui, Inter, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1000px 500px at 10% -10%, rgba(138,43,226,.15), transparent 60%),
+    radial-gradient(800px 400px at 90% 10%, rgba(0,229,255,.15), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, rgba(124,252,0,.08), transparent 60%),
+    var(--bg);
+}
+.container{max-width:1100px; margin:0 auto; padding:24px}
+.header{
+  display:flex; align-items:center; gap:16px; padding:16px 0 12px 0;
+  position:sticky; top:0; backdrop-filter: blur(8px);
+}
+.header h1{margin:0; font-size:28px; letter-spacing:.6px}
+.badge{
+  font-size:12px; padding:4px 10px; border-radius:999px; background:linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  color:#0b0f17; font-weight:700; text-transform:uppercase; letter-spacing:.12em
+}
+.toolbar{display:flex; gap:12px; margin-left:auto}
+.button{
+  appearance:none; border:none; background:var(--card); color:var(--text); padding:10px 14px; border-radius:10px; cursor:pointer;
+  box-shadow:var(--ring); transition:transform .08s ease, box-shadow .2s ease, background .2s ease; font-weight:600;
+}
+.button:hover{transform:translateY(-1px)}
+.button[aria-pressed="true"]{outline:2px solid var(--accent2)}
+.grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+.card{
+  grid-column: span 12;
+  background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0)), var(--card);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px; padding:18px; box-shadow: 0 2px 24px rgba(0,0,0,.25);
+}
+@media (min-width:900px){
+  .card.span-4{grid-column:span 4}
+  .card.span-8{grid-column:span 8}
+}
+.card h3{margin:0 0 10px 0; font-size:18px}
+.status-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle}
+.dot-good{background:var(--good)} .dot-warn{background:var(--warn)} .dot-bad{background:var(--bad)}
+.service{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px; border-radius:12px; background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.05); margin:10px 0;
+}
+.service .name{font-weight:700}
+.service .meta{color:var(--muted); font-size:13px}
+.kpi{display:flex; gap:16px; flex-wrap:wrap}
+.kpi .item{
+  flex:1 1 160px; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02);
+}
+.incident{border-left:4px solid var(--warn); padding-left:12px}
+.incident.critical{border-left-color:var(--bad)}
+footer{margin:24px 0; color:var(--muted); font-size:13px}
+code{background:#0e1422; padding:2px 6px; border-radius:6px; border:1px solid rgba(255,255,255,.06)}
+fieldset{border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:12px}
+legend{color:var(--muted)}
+.input, select{
+  width:100%; padding:10px 12px; background:#0e1422; color:var(--text); border:1px solid rgba(255,255,255,.08); border-radius:10px;
+}
+label{font-size:13px; color:var(--muted)}
+hr{border:none; border-top:1px solid rgba(255,255,255,.08); margin:12px 0}
+.small{font-size:12px; color:var(--muted)}
+.brand{display:flex; align-items:center; gap:12px}
+.brand img{width:160px; height:auto}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03); font-size:12px}
