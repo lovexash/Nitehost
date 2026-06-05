@@ -1,3 +1,4 @@
+**USE AT OWN RISK THIS IS FULLY FAKE EDUCATION ONLY**
 
 # Nitehost – Fake Fortnite Server Status
 
